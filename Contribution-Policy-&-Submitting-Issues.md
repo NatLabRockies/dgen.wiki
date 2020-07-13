@@ -46,4 +46,16 @@ Trevor Liam Stanley
 dGen Open Source Team
 trevor.stanley@nrel.gov
 
-This contribution policy is adapted from the contribution policy created for the open sourced EnergyPlus code base managed by NREL.
+
+## Submitting Issues
+
+The below template should populate when users submit an issue. Please include as much detail as possible and tag issues accordingly when submitting issues. 
+
+Issue overview
+--------------
+Please change this line to a description of the defect, with useful supporting information including how the issue was found, conditions that trigger this defect, workarounds for users of the current version, and a clear description of how to validate that a fix is complete for this defect.
+
+### Details
+Some additional details for this issue (if relevant):
+ - Platform (Operating system, version)
+ - Version of dGen
