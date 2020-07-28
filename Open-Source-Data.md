@@ -8,6 +8,7 @@ Data will eventually be uploaded to the Open Energy Data Initiative ([OEDI](http
 #### Template PostgreSQL Database:
 
 * diffusion_config - This schema contains tables governing the possible configurations present in the input sheet.
+ * fff
 
 * diffusion_iso_rto_data - This schema contains tables related to county-state-ISO/RTO topology mapping, ISO/RTO load profiles by zone and sector, as well as participation factors.
 
