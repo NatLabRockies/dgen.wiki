@@ -86,7 +86,6 @@ Overview of variables/column names in agent files:
   * The sector that an agent is representing (commercial or residential)	
 * Sector_tech	
   * The technology the agent is representing. Is defaulted as ‘solar’ for the beta release. 
-  * The rto code corresponds to the ISO/RTO that the agent is a part of, if it’s a part of one
 * roof_adjustment	
   * The adjustment factor used to assess the final developable_roof_sqft value. This incorporates adjustments for setting back PV systems half 
   a meter from the edge of a roof as well as shading and obstructions of roofs as assessed by LiDAR data. 
