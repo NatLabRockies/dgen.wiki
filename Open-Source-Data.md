@@ -8,7 +8,6 @@ Data will eventually be uploaded to the Open Energy Data Initiative ([OEDI](http
 #### Template PostgreSQL Database:
 
 * diffusion_config - This schema contains tables governing the possible configurations present in the input sheet.
- * fff
 
 * diffusion_iso_rto_data - This schema contains tables related to county-state-ISO/RTO topology mapping, ISO/RTO load profiles by zone and sector, as well as participation factors.
 
@@ -32,8 +31,73 @@ Data will eventually be uploaded to the Open Energy Data Initiative ([OEDI](http
 
 Every dGen analysis starts with a base agent file that uses statistically-sampled agents meant to be comprehensive and representative of the modeled population. They are comprehensive in the sense they are intended to represent the summation of underlying statistics, e.g. the total retail electricity consumed in the state. They are representative in that agents are sampled to represent heterogeneity of the population, e.g. variance in the cost of electricity. As described in ( Sigrin et al. 2018) “during agent creation, each county in United States is seeded with sets of residential, commercial, and industrial agents, each instantiated at population-weighted random locations within the county’s geographic boundaries. Agents are referenced against geographic data sets to establish a load profile, solar resource availability, a feasible utility rate structure, and other techno-economic attributes specific to the agent’s location. Each agent is assigned a weight that is proportional to the number of customers the agent represents in its county. In this context, agents can be understood as statistically representative population clusters and do not represent individual entities.” In this report 100 agents were sampled per county-sector.
 
-* moo
-  *moo2
+* Pgid
+ * A unique geographic block identifier specific to how dGen agents are generated
+* Tract_id_alias
+ * An additional geographic code corresponding to pgid
+* County_id
+ * See excel to be included in some file on github or wiki
+* Bin_id
+* Is an unique id corresponding to to an unique agent_id, used for initial sampling of agents. 
+* State_abbr
+* The state abbreviation for the state that an agent_id is within (e.g. CA for California, DE for Delaware, etc.)
+* Census_division_abbr
+* Abbreviations of EIA U.S. Census Divisions. https://www.eia.gov/outlooks/aeo/pdf/f1.pdf
+* Not used in model, but this was kept to provide geographic context to the agents
+* Customers_in_bin_initial
+* Number of buildings represented by a particular agent
+* Load_kwh_per_customer_in_bin_initial
+* The total load, in kWh, for a single building represented by a particular agent	
+* Load_kwh_in_bin_initial
+* Total load, in kWh, for all of the buildings represented by a particular agent
+* I.e the load_kwh_per_customer_in_bin_initial multiplied by customers_in_bin_initial (agent weight).	
+* max_demand_kw	
+* The maximum demand assessed in from the 8760 load profile of the agent
+* avg_monthly_kwh	
+* Average load consumed by an agent on a monthly basis
+* crb_model	
+* The building class (e.g. hospital, single family home, multi-family home, office building, etc.)
+* Hdf_load_index
+* Internal code formerly used for binning agents in specific load regions
+* No longer used, but kept for internal context	
+* owner_occupancy_status	
+* Integer
+* Either a 1 or a 2, indicating owner or renter, respectively
+* cap_cost_multiplier	
+* Regional capital cost added to capital cost assessed in the Annual Technology Baseline (ATB).
+* Regional system cost estimates are sourced from https://www.nrel.gov/docs/fy19osti/72399.pdf
+* solar_re_9809_gid	
+* Internal geographic identifier used to assess the hourly solar resource for an agent
+* Data source: NSRDB (National Solar Radiation Database)
+* Tilt
+* Tilt angle of roof/solar system	
+* azimuth	
+* Azimuth angle of the roof/solar system
+* developable_roof_sqft	
+* Final assessed area of an agent’s roof that is potentially developable for PV
+* pct_of_bldgs_developable	
+* Percentage of buildings that have roofs that are potentially developable
+* bldg_size_class	
+* Small is classified as less than 5000 square feet
+* Medium is classified as greater than or equal to 5000 square feet
+* Large is classified as greater than or equal to 25000 square feet
+* Sector_abbr
+* The sector that an agent is representing (commercial or residential)	
+* sector	tech	
+* The technology the agent is representing. Is defaulted as ‘solar’ for the beta release. 
+* The rto code corresponds to the ISO/RTO that the agent is a part of, if it’s a part of one
+* roof_adjustment	
+* The adjustment factor used to assess the final developable_roof_sqft value. This incorporates adjustments for setting back PV systems half a meter from the edge of a roof as well as shading and obstructions of roofs as assessed by LiDAR data. 
+* Tariff_name
+* Name of applied tariff
+* Data Source: Utility Rate Database https://openei.org/apps/USURDB/rate/view/5580540c5457a372516c88a6	
+* tariff_dict	
+* Data structure (a dictionary) used to store tariff related information
+* Tariff_id
+* A dGen specific identifier used for various tariffs
+* Eia_id
+* Corresponds to the unique utility id associated with a region that a given agent is in.
+
 
 
 ##### Load Profiles:
