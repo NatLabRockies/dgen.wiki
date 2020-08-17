@@ -5,38 +5,26 @@ The input sheet is the primary way the model is configured. It maps the selected
 
 ### Main - Scenario Options:
 * Scenario Name: whatever you want to name the scenario you are going to run
-* Technology: The Alpha version of the model only supports "Solar + Storage" as of now. Wind will be added at a later date.
-* Agent File: The Alpha version of the model only supports "User pre-generated Agents" as of now. The user defined file must be the same name of the agent file you want to run without the file extension (i.e. '.pkl').
+* Technology: The Beta version of the model only supports Solar + Storage (named as "Solar Only") as of now. Wind will be added at a later date.
+* Agent File: The user defined file must be the same name of the agent file you want to run without the file extension (i.e. '.pkl').
 * Region to Analyze: Drop down options are either "United States" or the name of an individual state.
-* Markets: Drop down options are either "All", "Only Residential", "Only Commercial", "Only Industrial".
-* Rooftop Characteristics: Not relevant for Alpha version.
+* Markets: Drop down options are either "Only Residential" or "Only Commercial".
 * Rate Structure: Drop down options are either "Complex Rates", "Flat (Annual Average)", or "Flat (User-Defined)". "Flat (User-Defined)" is not supported at this time. 
 * Load Growth Scenario: Several options are available and link to tables within the "difusion_shared" schema in the database. Available options come from the 2019 Annual Energy Outlook. There is also a "User Defined" option available if the user wants to use their own load growth data/assumptions. This must be formatted in the same way as the AEO scenarios. 
 * Retail Electricity Price Escalation Scenario: Several options are available and link to tables within the "difusion_shared" schema in the database. Available options come from the 2019 Annual Energy Outlook. There is also a "User Defined" option available if the user wants to use their own load growth data/assumptions. This must be formatted in the same way as the AEO scenarios.
-* Wholesale Electricity Price Scenario: This option is not supported for the Alpha version.
+* Wholesale Electricity Price Scenario: This option is not supported for the Beta version. Data used is set as default to named table in the database.
 * PV Price Scenario: Drop down options come from the Annual Technology Baseline 2019 Report. A User Defined field is also available. This must be formatted in the same way as the ATB scenarios.
-* PV Technical Performance Scenario: This option is not supported for the Alpha version.
-* Storage Cost Scenario:
-* Storage Technical Performance Scenario:
+* PV Technical Performance Scenario: This option is not supported for the Beta version. Data used is set as default to named table in the database.
+* Storage Cost Scenario: This option is not supported for the Beta version. Data used is set as default to named table in the database.
+* Storage Technical Performance Scenario: This option is not supported for the Beta version. Data used is set as default to named table in the database.
 * Financing Scenario: The user can specify the file name (without an extension) of a financing scenario corresponding to those listed in the "diffusion_shared" schema of the database.
 * Depreciation Scenario: The user can specify the file name (without an extension) of a depreciation schedule corresponding to those listed in the "diffusion_shared" schema of the database.
-* Carbon Intensity Scenario: Not supported in the Alpha version of the model.
+* Carbon Intensity Scenario: This option is not supported for the Beta version. Data used is set as default to named table in the database.
 * Res/Com/Ind Max Market Curves: Drop down options are "Nems", "Navigant", "RW Beck", and "NREL". Detailed information on and references to these curves can be found on page 23 of this report:https://www.nrel.gov/docs/fy16osti/65231.pdf   
 
 
-### Main - Market Projections:
-Sets the annual inflation rate to use for the model and is defaulted at 2.5%. Adjust according to your assumptions.
 
-
-### Main - Net Metering:
-Not supported for the Alpha version. Will be supported and updated in the Beta release.
-
-### Main - Incentives:
-Investment tax credit rates published by the Office of Energy Efficiency & Renewable Energy. Go to https://www.energy.gov/sites/prod/files/2019/08/f65/investment-tax-credit.pdf for additional information.
-
-### Solar - Diffusion Parameters (Calibrated Bass Diffusion Parameters):
-
-The dGen model is calibrated by fitting two parameters of the Bass Diffusion model, p and q. These parameters correspond respectively to the probability of an “innovator” and an “imitator” adopting in a given year. The market share parameter (M) is exogenously stated based on customer willingness-to-pay surveys (Figure 16). The time period variable (t) is not calibrated but solved for as the number of years implied by the Bass model since adoption began. For shorthand this variable is referred to as the time-equivalent, or teq. Future calibration efforts could explore alternate ways to calibrate teq to improve goodness-of-fit.
+The dGen model is calibrated by fitting two parameters of the Bass Diffusion model, p and q. These parameters correspond respectively to the probability of an “innovator” and an “imitator” adopting in a given year. The market share parameter (M) is exogenously stated based on customer willingness-to-pay surveys. The time period variable (t) is not calibrated but solved for as the number of years implied by the Bass model since adoption began. For shorthand this variable is referred to as the time-equivalent, or teq. Future calibration efforts could explore alternate ways to calibrate teq to improve goodness-of-fit.
 
 Calibration of the model was performed at the state-sector level by fitting a backcasted version of the model from 2014 – 2018. A reduced form version of the dGen model is recursively run over different parameter combinations. The grid search is performed using a genetic algorithm that evolves to minimize the difference between the modeled and empirical adoption for a given state-sector.
 
