@@ -1,4 +1,4 @@
-Welcome to the dgen_api wiki! These wiki pages will provide you with all you need to know about running the alpha version of the Distributed Generation Market Demand (dGen) Model!  
+Welcome to the dgen_api wiki! These wiki pages will provide you with all you need to know about running the Beta version of the Distributed Generation Market Demand (dGen) Model!  
 
 ## dGen Model:
 
