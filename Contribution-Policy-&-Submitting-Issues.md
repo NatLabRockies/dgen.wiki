@@ -1,5 +1,3 @@
-Version 1.0
-
 The dGen team welcomes your contribution to the project. Since dGen is open source, user submissions of code, documentation, or any other kind of contribution moves the project forward. If you contribute code, you agree that your contribution may be incorporated into dGen and made available under the dGen license on the internet or via other applicable means.
 
 The contribution process for dGen is composed of three steps:
@@ -42,9 +40,9 @@ We require that your unit tests provide an adequate coverage of the source code 
 Proper documentation is crucial for our users, without it users will not know how to use your contribution. We require that you create user documentation so that end users know how to use your new functionality.
 
 For further questions or information:
-Trevor Liam Stanley
+Trevor Stanley
 dGen Open Source Team
-trevor.stanley@nrel.gov
+dgen@nrel.gov
 
 
 ## Submitting Issues
