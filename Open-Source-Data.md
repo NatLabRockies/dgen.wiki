@@ -115,6 +115,12 @@ Roof characteristics, including unshaded area, tilt, azimuth, vary by building a
 
 As described in (Ben Sigrin et al. 2018) “Solar resource data are sourced from the NSRDB 10-km Gridded Hourly Solar Database (George, R et al. 2007), which consists of hourly solar radiation estimates for approximately 91,500 grid cells in the continental United States at a 10-km2 spatial resolution. The hourly radiation values for each grid cell are based on typical meteorological year data (TMY3)(DOE 2013) from 1998 through 2005.” The hourly irradiance data is processed in the NREL PVWATTS v5 tool (Dobos 2014) to develop hourly solar generation profiles using the agent’s tilt-azimuth and location.
 
+
+##### Model Calibration:
+
+Aggregates from refUSA consumer dataset and American Community Survey (ACS) data were used to calibrate estimates of pv system adoption. The data dictionary for the refUSA dataset and can be found in the "2020 Full Historical Consumer Layout 5.12.20.xlsx" excel sheet in the OEDI data submission. Variable descriptions and ACS data can be found at https://api.census.gov/data/2018/acs/acs5/groups.html.    
+
+
 ##### Retail Tariffs (include more info regarding how these are developed/specified in input sheet):
 
 As described in (Ben Sigrin et al. 2018) “utility rates are sourced from the NREL’s Utility Rate Database. Rates are assigned to agents based on a ranking algorithm that considers their location, sector, and voltage limits. If multiple tariffs are available, agents are assigned the tariff with the lowest cost of energy from those available to their class. Also, in the case of missing utility coverage, agents are supplied rates from the nearest covered utility.” The set of retail rates were curated by NREL staff and represent tariffs as of March 2019. Curation steps include transcribing utility tariff sheets into a consistent digital format, indicating the most-subscribed residential and commercial tariff for each utility, and checking for errors. Despite NREL staff best efforts some rates are erroneously transcribed; for this reason rates with an average cost ($/kWh) that differ by > ±50% from the state average price by sector (EIA 2018) are excluded.
