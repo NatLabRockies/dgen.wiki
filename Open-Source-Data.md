@@ -1,6 +1,4 @@
-The dGen team at NREL has compiled and uploaded data needed to run the Beta version of dGen, along with descriptions of the data, to this open access Box link: https://app.box.com/s/9zx58ojj0hhwr3b59xhanvmzimp06bgt
-
-Data will eventually be uploaded to the Open Energy Data Initiative ([OEDI](https://openei.org/wiki/Open_Energy_Data_Initiative_(OEDI))) Data Lake when this is finalized. 
+The dGen team at NREL has compiled and uploaded data needed to run dGen, along with descriptions of the data, to this Open Energy Data Initiative ([OEDI](https://openei.org/wiki/Open_Energy_Data_Initiative_(OEDI))) submission: https://data.openei.org/s3_viewer?bucket=oedi-data-lake&prefix=dgen%2F 
 
 
 ## High-Level Data Description:
