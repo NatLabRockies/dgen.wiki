@@ -39,10 +39,7 @@ We require that your unit tests provide an adequate coverage of the source code 
 #### Documentation
 Proper documentation is crucial for our users, without it users will not know how to use your contribution. We require that you create user documentation so that end users know how to use your new functionality.
 
-For further questions or information:
-Trevor Stanley
-dGen Open Source Team
-dgen@nrel.gov
+For further questions or information please email Trevor Stanley at trevor.stanley@nrel.gov or the dGen Open Source Team at dgen@nrel.gov
 
 
 ## Submitting Issues
