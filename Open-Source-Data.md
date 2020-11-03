@@ -1,4 +1,4 @@
-The dGen team at NREL has compiled and uploaded data needed to run dGen, along with descriptions of the data, to this Open Energy Data Initiative ([OEDI](https://openei.org/wiki/Open_Energy_Data_Initiative_(OEDI))) submission: https://data.openei.org/s3_viewer?bucket=oedi-data-lake&prefix=dgen%2F 
+The dGen team at NREL has compiled and uploaded data needed to run dGen, along with descriptions of the data, to this Open Energy Data Initiative ([OEDI](https://openei.org/wiki/Open_Energy_Data_Initiative_(OEDI))) submission: https://data.openei.org/submissions/1931
 
 
 ## High-Level Data Description:
@@ -126,4 +126,4 @@ As described in (Ben Sigrin et al. 2018) “utility rates are sourced from the N
 
 ## Using the Data:
 
-After navigating to https://app.box.com/s/9zx58ojj0hhwr3b59xhanvmzimp06bgt and downloading the data one file at a time, unzip any zipped files and move these to an easily accessible location in your home directory. Do not put these files in the cloned repository directory as you will not be able to push changes to github due to the size of these files. Hence, the file that you do move into the input_agents folder within the cloned repository to do a model run must be removed before pushing any other changes to your branch.
+After navigating to https://data.openei.org/submissions/1931 and downloading the data one file at a time, unzip any zipped files and move these to an easily accessible location in your home directory. Do not put these files in the cloned repository directory as you will not be able to push changes to github due to the size of these files. Hence, the file that you do move into the input_agents folder within the cloned repository to do a model run must be removed before pushing any other changes to your branch.
