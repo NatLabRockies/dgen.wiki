@@ -1,5 +1,6 @@
 (Forthcoming)
 
+## dGen AMIs:
 In an effort to provide users with an easier alternative to setting up and running the model via the Docker-Anaconda workflow and to leverage cloud computing resources the dGen team has developed several Amazon Machine Instances (AMIs). 
 
 There are several public AMIs available for users to copy and use. These include versioned AMIs and template AMIs.
@@ -18,3 +19,54 @@ There are several public AMIs available for users to copy and use. These include
 - The user will need to clone their fork of the model code and ensure that their code and database are compatible.
 - This AMI will only come in one size: 32GB
 - Users who want to use this kind of AMI for national level runs will need to resize the instance to at least 64GB.
+
+
+## AMI Instructions:
+
+
+### Setting up AWS and the AMI:
+
+#### AWS:
+
+
+#### Copying the AMI:
+
+
+#### Connecting to the AMI:
+
+If you are the owner of the AMI and haven't already downloaded the ".pem" file from AWS then you will need to do so. Please see these instructions for how to do so: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html. It is recommended that you download this to your .ssh directory.
+
+Once downloaded, run the following command in gitbash (Windows) or terminal (Mac) to ssh into the instance:
+
+```
+$ ssh -i ~/.ssh/osdgen.pem ubuntu@172.18.1.114
+```
+Where ```osdgen.pem``` is the name of your .pem file and ```172.18.1.114``` is the public id of your instance.
+
+
+
+
+#### Adding Users:
+
+
+
+### Connecting to Postgres:
+
+If you haven't already installed PgAdmin then you will need to do so here https://www.pgadmin.org/download/ (ignore all of the options for docker, python, os host, etc.).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
