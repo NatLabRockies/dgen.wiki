@@ -94,7 +94,9 @@ You can copy this by running ```$ cat /.ssh/id_rsa.pub``` (or wherever you've sa
 Once these steps are completed the user can now connect to the AMI (if the AMI is running and hasn't been stopped) by running:
 ```$ ssh <username>@<AMI_Public_IP>``` e.g. ```$ ssh dgen_ts@172.18.1.93``` 
 
-If you have trouble with these steps please refer to the AWS documentation: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+If you have trouble with these steps please refer to the AWS documentation:
+- https://aws.amazon.com/premiumsupport/knowledge-center/new-user-accounts-linux-instance/
+- https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
 
 
