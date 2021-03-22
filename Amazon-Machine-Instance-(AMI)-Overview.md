@@ -29,6 +29,8 @@ There are several public AMIs available for users to copy and use. These include
 #### AWS:
 
 
+
+
 #### Copying the AMI:
 
 
@@ -92,6 +94,8 @@ You can copy this by running ```$ cat /.ssh/id_rsa.pub``` (or wherever you've sa
 Once these steps are completed the user can now connect to the AMI (if the AMI is running and hasn't been stopped) by running:
 ```$ ssh <username>@<AMI_Public_IP>``` e.g. ```$ ssh dgen_ts@172.18.1.93``` 
 
+If you have trouble with these steps please refer to the AWS documentation: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+
 
 
 
@@ -103,9 +107,11 @@ In PgAdmin create a new server by right clicking on Servers > Create > Server...
 
 
 
-
-
 ![](https://github.com/NREL/dgen/blob/documentation/docs/figs/pg_admin_ami.png)
+
+
+
+
 
 
 
