@@ -41,7 +41,7 @@ Once downloaded, run the following command in gitbash (Windows) or terminal (Mac
 ```
 $ ssh -i ~/.ssh/osdgen.pem ubuntu@172.18.1.114
 ```
-Where ```osdgen.pem``` is the name of your .pem file and ```172.18.1.114``` is the public id of your instance.
+Where ```osdgen.pem``` is the name of your .pem file and ```172.18.1.114``` is the public IP address of your instance. Note, the AMI must be running in order to connect to it.
 
 
 
