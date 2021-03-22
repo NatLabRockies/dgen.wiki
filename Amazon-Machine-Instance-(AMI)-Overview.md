@@ -89,7 +89,7 @@ $ nano /.ssh/authorized_keys       // open file
 Now you'll need to copy the public RSA id for the user you're adding and paste it into the /.ssh/authorized_keys file during the nano session.
 You can copy this by running ```$ cat /.ssh/id_rsa.pub``` (or wherever you've saved the id_rsa.pub file) on your local computer in a mac terminal or git bash. Once you have gotten this from the user you're adding past it into the /.ssh/authorized_keys file during the nano session and ```Ctrl + O``` to save the file. 
 
-Once these steps are completed the user can now connect to the AMI (if it's running and hasn't been stopped) by running:
+Once these steps are completed the user can now connect to the AMI (if the AMI is running and hasn't been stopped) by running:
 ```$ ssh <username>@<AMI_Public_IP>``` e.g. ```$ ssh dgen_ts@172.18.1.93``` 
 
 
