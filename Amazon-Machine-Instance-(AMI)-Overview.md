@@ -58,6 +58,11 @@ If you haven't already installed PgAdmin then you will need to do so here https:
 
 
 
+![](https://github.com/NREL/dgen/blob/documentation/docs/figs/pg_admin_ami.png)
+
+
+
+
 
 
 
