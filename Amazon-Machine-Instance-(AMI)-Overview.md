@@ -48,9 +48,54 @@ Where ```osdgen.pem``` is the name of your .pem file and ```172.18.1.114``` is t
 
 #### Adding Users:
 
+If you are the AMI owner then you can add users and give them admin privileges so that your team members can also use the AMI. 
+
+First, connect to the AMI:
+
+```
+$ ssh -i ~/.ssh/osdgen.pem ubuntu@172.18.1.114
+```
+
+Next run the following in the AMI terminal, making the username and password whatever you want:
+
+```
+$ sudo adduser <username>
+```
+
+To give the new user sudo privileges run:
+
+```
+$ sudo visudo
+```
+
+and under "# Members of the admin group may gain root privileges" add:
+```
+%<username> ALL=(ALL) ALL
+```
+
+Lastly the user's SSH keys need to be setup:
+
+```
+$ sudo su <username>               // switch from ubuntu to the user's account
+$ cd ..                            // go back/up a dir to home dir
+$ cd <username>                    // go into the user's dir
+$ mkdir .ssh                       // make a .ssh directory
+$ chmod 700 .ssh                   // give permissions
+$ touch .ssh/authorized_keys       // makes new file named authorized_keys
+$ chmod 600 .ssh/authorized_keys   // give permissions
+$ nano /.ssh/authorized_keys       // open file
+```
+
+Now you'll need to copy the public RSA id for the user you're adding and paste it into the /.ssh/authorized_keys file during the nano session.
+You can copy this by running ```$ cat /.ssh/id_rsa.pub``` (or wherever you've saved the id_rsa.pub file) on your local computer in a mac terminal or git bash. Once you have gotten this from the user you're adding past it into the /.ssh/authorized_keys file during the nano session and ```Ctrl + O``` to save the file. 
+
+Once these steps are completed the user can now connect to the AMI (if it's running and hasn't been stopped) by running:
+```$ ssh <username>@<AMI_Public_IP>``` e.g. ```$ ssh dgen_ts@172.18.1.93``` 
 
 
-### Connecting to Postgres:
+
+
+### Connecting to Postgres on the AMI:
 
 If you haven't already installed PgAdmin then you will need to do so here https://www.pgadmin.org/download/ (ignore all of the options for docker, python, os host, etc.).
 
