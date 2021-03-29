@@ -1,11 +1,19 @@
 (Forthcoming)
 
 ## dGen AMIs:
-In an effort to provide users with an easier alternative to setting up and running the model via the Docker-Anaconda workflow and to leverage cloud computing resources the dGen team has developed several Amazon Machine Instances (AMIs). 
+In an effort to provide users with an easier alternative to setting up and running the model via the Docker-Anaconda workflow and to leverage cloud computing resources the dGen team has developed several Amazon Machine Instances (AMIs) that will be public facing for users to copy. 
 
-There are several public AMIs available for users to copy and use. These include versioned AMIs and template AMIs.
+Users will need to make their own AWS account to copy the AMI and will be responsible for all costs. Costs depend on several factors including:
+- Size of the instance (e.g. medium or large) and storage (GB) 
+- Status of the instance (stopped vs started)
+- Dynamic costs based on compute resources used (e.g. number of model runs, number of agents being run, number of years modeled)
+
+Generally the cost of just hosting an instance in a stopped state will be between $0.3-1.50/day depending on the size/storage.   
+
 
 #### Versioned AMIs:
+There are several public AMIs available for users to copy and use. These include versioned AMIs and template AMIs.
+
 - A specific version of the open source model code and compatible database is already setup and ready to be run based on user configuration.
 - All of the data in the database and agents needed to run the model for all geographic resolutions (e.g. national, ISO, and or state) and sector (commercial and or residential) is already present.
 - type 1 versioned AMIs have model code that is cloned from a particular version of the model on github, but the code is not connected to github.
