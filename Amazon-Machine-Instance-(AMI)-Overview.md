@@ -32,15 +32,14 @@ There are several public AMIs available for users to copy and use. These include
 ## AMI Instructions:
 
 
-### Setting up AWS and the AMI:
-
-#### AWS:
-
-
-
+### AWS and the AMI:
 
 #### Copying the AMI:
+Navigate to https://aws.amazon.com/ and create an account if you don't already have one.
 
+Once logged in, navigate to ...
+
+Select the box on the left and then right click the "Actions" tab and select "Copy AMI".
 
 #### Connecting to the AMI:
 
