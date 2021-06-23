@@ -120,7 +120,7 @@ In PgAdmin create a new server by right clicking on Servers > Create > Server...
 
 ### Running the Model in the AMI:
 
-You will need to start a linux screen session by running ```$ screen -S <name_of_screen_session>``` so that the model keeps running even when you detach from the SSH connection to the instance. You can re-attach to the screen session by running ```$ screen -r <name_of_screen_session>``. 
+You will need to start a linux screen session by running ```$ screen -S <name_of_screen_session>``` so that the model keeps running even when you detach from the SSH connection to the instance. You can re-attach to the screen session by running ```$ screen -r <name_of_screen_session>```. 
 
 Once you have a screen session you will run the model in the same way outlined in the README by activating the dg3n_ami environment, configuring the model inputs/parameters and supplying the proper agent file, and then by running ```$ python dgen_model.py```.
 
