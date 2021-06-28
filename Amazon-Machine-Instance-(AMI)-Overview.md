@@ -41,6 +41,8 @@ Once logged in, navigate to ...
 
 Select the box on the left and then right click the "Actions" tab and select "Copy AMI".
 
+For more information please see the AWS documentation on copying AMIs: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html.
+
 #### Connecting to the AMI:
 
 If you are the owner of the AMI and haven't already downloaded the ".pem" file from AWS then you will need to do so. Please see these instructions for how to do so: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html. It is recommended that you download this to your .ssh directory.
