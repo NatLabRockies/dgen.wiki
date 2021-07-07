@@ -192,3 +192,53 @@ $ psql -U ubuntu -d dgen_db -f dgen_db.sql
 ```
 
 The database will take some time to restore.
+
+
+#### Setup Anaconda:
+
+In the EC2 instance terminal in the ```/home``` directory run: ```$ sudo apt update``` and then run ```$ sudo wget https://repo.anaconda.com/archive/Anaconda3-2020.02-Linux-x86_64.sh``` followed by ```$ sudo bash Anaconda3-2020.02-Linux-x86_64.sh```.
+
+Click enter to read through the terms and conditions and type yes to agree. When prompted specify the location for anaconda3 to be ```/home/anaconda3```.
+
+Once the install is finished run the following commands:
+
+```
+$ sudo addgroup conda_group
+$ sudo chgrp -R conda_group /home/anaconda3 
+$ sudo chmod 770 -R /home/anaconda3 
+$ sudo adduser <user> conda_group
+```
+Next, navigate to the ubuntu directory (```cd ubuntu```) and run ```nano .bashrc```. Add the following code to the very bottom of the file 
+
+```
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/anaconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/anaconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/anaconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/anaconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+```
+
+
+Press Ctrl + O and enter to save the .bashrc file. Press Ctrl + X to exit and then run ```source .bashrc``` (making sure you're in ```/home/ubuntu```.
+
+Close the terminal/connection to the instance and then log back in using the ssh command. In ```/home/ubuntu``` run ```conda init --all```. Several packages and settings should have been modified and you'll need to close and open up the terminal/connection again.
+
+Finally, run ```conda config --set ssl_verify False``` followed by ```conda update conda```.
+
+
+
+
+
+
+
+
+
