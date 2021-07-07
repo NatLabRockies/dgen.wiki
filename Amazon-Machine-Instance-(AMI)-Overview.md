@@ -187,17 +187,3 @@ $ psql -U ubuntu -d dgen_db -f dgen_db.sql
 ```
 
 The database will take some time to restore.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
