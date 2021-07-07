@@ -32,7 +32,7 @@ There are several public AMIs available for users to copy and use. These include
 ## AMI Instructions:
 
 
-### AWS and the AMI:
+### AMI (Copying from Public Image):
 
 #### Copying the AMI:
 Navigate to https://aws.amazon.com/ and create an account if you don't already have one.
@@ -127,10 +127,37 @@ You will need to start a linux screen session by running ```$ screen -S <name_of
 Once you have a screen session you will run the model in the same way outlined in the README by activating the dg3n_ami environment, configuring the model inputs/parameters and supplying the proper agent file, and then by running ```$ python dgen_model.py```.
 
 
+### AMI (Building Your Own From Scratch):
 
 
 
 
+
+
+#### Postgres Setup:
+
+In ```/home``` run: ```$ sudo apt install postgis postgresql-12-postgis-3``` to install postgresql and postgis.
+
+Once installed run:
+
+```
+$ createuser exampleuser
+$ psql -c "alter user exampleuser with password 'yourPassword'"
+$ psql -U postgres -c "ALTER USER exampleuser WITH SUPERUSER;"
+$ createdb dgen_db -O exampleuser
+$ psql -d dgen_db
+$ dgen_db=# CREATE EXTENSION postgis;
+
+#### Restoring the Database:
+
+Run ```$ sudo chmod 777 . ``` in ```/home``` and then copy over the database.sql file to the EC2 instance using the following command: ```$ scp i ~/.ssh/id_rsa.pub </path_to_where_you_saved_the_db/dgen_db.sql> ubuntu@172.18.1.118:..``` (don't include the '<>'). This will take a while to copy over depending on the size of the database file.
+
+Once the database file is copied over run the following in the ```/home``` directory:
+
+```
+$ sudo systemctl start postgresql@12-main
+$ sudo pg_ctlcluster 12 main start
+$ psql -U ubuntu -d dgen_db -f dgen_db.sql
 
 
 
