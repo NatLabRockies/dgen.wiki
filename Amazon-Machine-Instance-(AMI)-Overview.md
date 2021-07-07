@@ -129,6 +129,21 @@ Once you have a screen session you will run the model in the same way outlined i
 
 ### AMI (Building Your Own From Scratch):
 
+#### Launching the EC2 Instance:
+
+In AWS go to services in the top left and click on EC2 under the "Compute" service. Then click the orange "Launch instance" button.
+
+Scroll down and choose the "Ubuntu Server 20.04 LTS (HVM), SSD Volume Type" AMI. Unless making an image for a state with a small number of agents you'll need to use the "t2.medium" instance type or larger. 
+
+Network & auto IP
+(forthcoming)
+
+
+Next add storage. You'll need to add at least 20 GiB of storage to accommodate for the Anaconda install and environment, the database, and other meta-data along with the dgen codebase. It's recommended that you allocate 32 GiB, especially if running for a larger state or an ISO region. If building the AMI to run national level scenarios then allocate 128 GiB.
+
+Adding tags can be skipped unless your organization has specific billing IDs/organizations to use.
+
+Configure the security group of the instance such that it looks like the below image:
 
 
 
@@ -148,6 +163,17 @@ $ createdb dgen_db -O exampleuser
 $ psql -d dgen_db
 $ dgen_db=# CREATE EXTENSION postgis;
 
+Then configure postgresql:
+
+```$ sudo nano /etc/postgresql/12/main/pg_hba.conf``` and add: ```host    all             all             0.0.0.0/0               md5``` directly below ```host    replication     all             ::1/128                 md5```. Press Ctrl + O and then enter to save the file. Press Ctrl + X to exit.
+
+(pic placeholder_)
+
+
+Then run ```$ sudo nano /etc/postgresql/12/main/postgresql.conf``` and under "Connection Settings" uncomment ```listen_addresses = 'localhost'``` and replace localhost with * (keep the single quotes around the asterisk).
+
+(pic placeholder_)
+
 #### Restoring the Database:
 
 Run ```$ sudo chmod 777 . ``` in ```/home``` and then copy over the database.sql file to the EC2 instance using the following command: ```$ scp i ~/.ssh/id_rsa.pub </path_to_where_you_saved_the_db/dgen_db.sql> ubuntu@172.18.1.118:..``` (don't include the '<>'). This will take a while to copy over depending on the size of the database file.
@@ -158,6 +184,11 @@ Once the database file is copied over run the following in the ```/home``` direc
 $ sudo systemctl start postgresql@12-main
 $ sudo pg_ctlcluster 12 main start
 $ psql -U ubuntu -d dgen_db -f dgen_db.sql
+```
+
+The database will take some time to restore.
+
+
 
 
 
