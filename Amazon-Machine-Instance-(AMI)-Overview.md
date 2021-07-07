@@ -135,6 +135,8 @@ In AWS go to services in the top left and click on EC2 under the "Compute" servi
 
 Scroll down and choose the "Ubuntu Server 20.04 LTS (HVM), SSD Volume Type" AMI. Unless making an image for a state with a small number of agents you'll need to use the "t2.medium" instance type or larger. 
 
+![](https://github.com/NREL/dgen/blob/master/docs/figs/linux_ami.png)
+
 Network & auto IP
 (forthcoming)
 
@@ -145,6 +147,8 @@ Adding tags can be skipped unless your organization has specific billing IDs/org
 
 Configure the security group of the instance such that it looks like the below image:
 
+
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_security_configs.png)
 
 
 
@@ -168,12 +172,12 @@ Then configure postgresql:
 
 ```$ sudo nano /etc/postgresql/12/main/pg_hba.conf``` and add: ```host    all             all             0.0.0.0/0               md5``` directly below ```host    replication     all             ::1/128                 md5```. Press Ctrl + O and then enter to save the file. Press Ctrl + X to exit.
 
-(pic placeholder_)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_pg_security.png)
 
 
 Then run ```$ sudo nano /etc/postgresql/12/main/postgresql.conf``` and under "Connection Settings" uncomment ```listen_addresses = 'localhost'``` and replace localhost with * (keep the single quotes around the asterisk).
 
-(pic placeholder_)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_pg_localhost.png)
 
 #### Restoring the Database:
 
