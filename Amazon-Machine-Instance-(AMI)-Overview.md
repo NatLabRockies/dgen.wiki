@@ -151,7 +151,15 @@ Configure the security group of the instance such that it looks like the below i
 ![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_security_configs.png)
 
 
+#### Connecting to the Instance:
 
+Once the instance is made you can click on it in the Instances dashboard in AWS and see the "Private IPv4 addresses" address number. It will be something like ```172.18.1.118```. Assuming you've already downloaded the .pem file, you can simply launch a terminal window (for Mac) or git bash window (for Windows users, though PowerShell may work as well) and run: ```$ ssh -i ~/.ssh/osdgen.pem ubuntu@172.18.1.118```.
+
+#### Cloning/Uploading the dGen Codebase:
+
+If you'd like to clone the dGen repo to the instance then you can simply run ```git clone https://github.com/NREL/dgen.git``` (or your fork of the repo) in the ```/home``` directory in the instance. 
+
+Alternatively, if you want the codebase but don't want it connected to github then you can run: ```$ scp -r /path/to/dgen_repo/dgen ubuntu@172.18.1.118:..``` after having already run ```$ sudo chmod 777 .``` in the ```/home``` directory. This will just copy the repo directory on your local machine to the instance.
 
 #### Postgres Setup:
 
