@@ -240,7 +240,10 @@ Press Ctrl + O and enter to save the .bashrc file. Press Ctrl + X to exit and th
 
 Close the terminal/connection to the instance and then log back in using the ssh command. In ```/home/ubuntu``` run ```conda init --all```. Several packages and settings should have been modified and you'll need to close and open up the terminal/connection again.
 
-Finally, run ```conda config --set ssl_verify False``` followed by ```conda update conda```.
+To finalize configuring Anaconda run ```conda config --set ssl_verify False``` followed by ```conda update conda```.
+
+Finally, to build the environment run: ```$ conda env create -f /dgen/dgen_os/python/dg3n_ami.yml``` in the ```/home``` directory.
+
 
 
 
