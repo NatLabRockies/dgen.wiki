@@ -162,6 +162,7 @@ $ psql -U postgres -c "ALTER USER exampleuser WITH SUPERUSER;"
 $ createdb dgen_db -O exampleuser
 $ psql -d dgen_db
 $ dgen_db=# CREATE EXTENSION postgis;
+```
 
 Then configure postgresql:
 
