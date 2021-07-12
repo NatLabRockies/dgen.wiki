@@ -44,27 +44,27 @@ Once logged in, navigate to the top left and click on EC2 under the "Compute" se
 
 Click on Community AMIs and search for "dGen_MISO_Beta_AMI (see image below).
 
-![](https://github.com/NREL/dgen/blob/documentation/docs/figs/ami_1.png)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_1.png)
 
 Select the box on the left and then right click the "Actions" tab and select "Copy AMI".
 
 Next, choose a t2.medium instance and move on to configuring the instance. All default configurations can be kept as is except the Auto-assign Public IP which should be set to "Use subnet setting (Enable)" (see image below).
 
-![](https://github.com/NREL/dgen/blob/documentation/docs/figs/ami_1.2.png)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_1.2.png)
 
 Next, add storage. The copied AMI should have 32 GiB of storage already (see image below), however, you can add more if desired.
 
-![](https://github.com/NREL/dgen/blob/documentation/docs/figs/ami_2.png)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_2.png)
 
 Next, make a new security group (name it whatever you want) with the same specifications as pictured below.
 
-![](https://github.com/NREL/dgen/blob/documentation/docs/figs/ami_2.2.png)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_2.2.png)
 
 Finally, review the instance and click "Launch" in the bottom right corner. A screen will pop up prompting you to either create or select a key pair. If you already have a key pair and the corresponding .pem file then you can use an existing one. Otherwise create a new one (see image below) and then download the key pair to your .ssh directory (you'll need to create a .ssh directory if you don't already have one on your local machine). See these further instructions for enabling the key pair on your machine as the steps differ for Mac/Linux vs Windows. https://docs.aws.amazon.com/quickstarts/latest/vmlaunch/step-2-connect-to-instance.html. 
 
-![](https://github.com/NREL/dgen/blob/documentation/docs/figs/ami_3.png)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_3.png)
 
-![](https://github.com/NREL/dgen/blob/documentation/docs/figs/ami_4.png)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_4.png)
 
 
 
