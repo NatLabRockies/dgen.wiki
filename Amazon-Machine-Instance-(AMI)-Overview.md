@@ -35,7 +35,7 @@ There are several public AMIs available for users to copy and use. These include
 
 #### Copying the AMI:
 
-Note, the MISO AMI is the only available AMI at the moment.
+Note, the MISO AMI is the only available AMI at the moment. More are being forthcoming.
 
 Navigate to https://aws.amazon.com/ and create an account if you don't already have one.
 
