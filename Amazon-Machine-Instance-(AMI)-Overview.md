@@ -1,5 +1,3 @@
-(Forthcoming)
-
 ## dGen AMIs:
 In an effort to provide users with an easier alternative to setting up and running the model via the Docker-Anaconda workflow and to leverage cloud computing resources the dGen team has developed several Amazon Machine Instances (AMIs) that will be public facing for users to copy. 
 
