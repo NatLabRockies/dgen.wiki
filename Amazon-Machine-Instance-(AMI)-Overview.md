@@ -138,7 +138,7 @@ If you have trouble with these steps please refer to the AWS documentation:
 
 
 
-### Connecting to Postgres on the AMI:
+### Connecting PgAdmin to Postgres on the AMI:
 
 If you haven't already installed PgAdmin then you will need to do so here https://www.pgadmin.org/download/ (ignore all of the options for docker, python, os host, etc.).
 
