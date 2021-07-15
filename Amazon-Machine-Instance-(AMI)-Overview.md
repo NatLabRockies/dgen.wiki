@@ -9,7 +9,7 @@ Users will need to make their own AWS account to copy the AMI and will be respon
 Generally the cost of just hosting an instance in a stopped state will be between $0.20-1.50/day depending on the size/storage.   
 
 
-#### Versioned AMIs:
+#### Publicly Available AMIs:
 There are several public AMIs available for users to copy and use. These include versioned AMIs and template AMIs.
 
 "Plug and Play" AMIs:
