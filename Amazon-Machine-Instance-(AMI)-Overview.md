@@ -12,18 +12,20 @@ Generally the cost of just hosting an instance in a stopped state will be betwee
 #### Versioned AMIs:
 There are several public AMIs available for users to copy and use. These include versioned AMIs and template AMIs.
 
+"Plug and Play" AMIs:
 - A specific version of the open source model code and compatible database is already setup and ready to be run based on user configuration.
-- All of the data in the database and agents needed to run the model for all geographic resolutions (e.g. national, ISO, and or state) and sector (commercial and or residential) is already present.
-- type 1 versioned AMIs have model code that is cloned from a particular version of the model on github, but the code is not connected to github.
-- type 2 versioned AMIs require the user to clone their fork of the model code version so it is connected to their github. The database is already setup and compatible with the version.
-- Type 1 and Type 2 AMIs will come in two sizes: 32GB (for state and ISOs) and 128GB (for national)
-- Users can resize these as needed. See the instructions below for resizing AMIs.
+- Model code is cloned from a particular version of the model on github, but the code is not connected to github.
+- All of the data in the database and agents needed to run the model for all geographic resolutions (e.g. national, ISO, and or state) and sector (commercial and or residential) is already present (i.e., the database is the national level database).
+- Users can clone a specific fork of the model if they'd like to use an adapted version and connect it to their github.
+- One size: 128GiB 
 
- 
-#### Non-Versioned AMI:
-- Postgres and Anaconda are setup and agents files are already in the AMI. A user will need to restore their custom database from a .sql backup file.
-- The user will need to clone their fork of the model code and ensure that their code and database are compatible.
-- This AMI will only come in one size (32GB); Users who want to use this kind of AMI for national level runs will need to resize the instance to at least 128GB.
+"Custom" AMIs:
+- Postgres and Anaconda are already setup and all of the agent files are present.
+- Users will need to secure copy the specific database they're wanting to work with and restore it.
+- Requires the user to clone their fork of the model code version so it is connected to their github if they don't want to use the base codebase. Users are responsible for making sure their fork of the model code and database are compatible.
+- One size: 32GiB
+
+Users can resize these AMIs as needed. See the instructions below for resizing AMIs.
 
 
 ## AMI Instructions:
