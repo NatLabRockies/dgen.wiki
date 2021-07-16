@@ -12,14 +12,15 @@ Generally the cost of just hosting an instance in a stopped state will be betwee
 #### Publicly Available AMIs:
 There are several public AMIs available for users to copy and use. These include versioned AMIs and template AMIs.
 
-"Plug and Play" AMIs:
+"Plug and Play" AMI (search for "osdgen_national_ami" in Community AMIs tab in AWS):
 - A specific version of the open source model code and compatible database is already setup and ready to be run based on user configuration.
 - Model code is cloned from a particular version of the model on github, but the code is not connected to github.
 - All of the data in the database and agents needed to run the model for all geographic resolutions (e.g. national, ISO, and or state) and sector (commercial and or residential) is already present (i.e., the database is the national level database).
 - Users can clone a specific fork of the model if they'd like to use an adapted version and connect it to their github.
 - One size: 128GiB 
 
-"Custom" AMIs:
+
+"Custom" AMI (search for "osdgen_template_ami" in Community AMIs tab in AWS):
 - Postgres and Anaconda are already setup and all of the agent files are present.
 - Users will need to secure copy the specific database they're wanting to work with and restore it.
 - Requires the user to clone their fork of the model code version so it is connected to their github if they don't want to use the base codebase. Users are responsible for making sure their fork of the model code and database are compatible.
@@ -35,13 +36,13 @@ Users can resize these AMIs as needed. See the instructions below for resizing A
 
 #### Copying the AMI:
 
-Note, the MISO AMI is the only available AMI at the moment. More are being forthcoming.
+Only two AMIs are publicly available at the moment, one with the national database restored and a template one without a restored database. Both have Anaconda, PostgreSQL, the codebase, and all agents already setup. Please reach out if you'd like a custom one made.
 
 Navigate to https://aws.amazon.com/ and create an account if you don't already have one.
 
 Once logged in, navigate to the top left and click on EC2 under the "Compute" service. Then click the orange "Launch instance" button.
 
-Click on Community AMIs and search for "dGen_MISO_Beta_AMI (see image below).
+Search for either "osdgen_national_ami" or "osdgen_template_ami" in Community AMIs tab in AWS. (see image below).
 
 ![](https://github.com/NREL/dgen/blob/master/docs/figs/ami_1.png)
 
