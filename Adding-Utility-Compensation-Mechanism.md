@@ -50,8 +50,51 @@ con2 = engine2.connect()
 
 ### **Step 5**: In PgAdmin, rename the original "nem_scenario_bau_by_utility_2019" table to "nem_scenario_bau_by_utility_2019_og":<br>
 <br>
-Open the Query Tool in PgAdmin:
-![](https://github.com/khusakuofm/dgen/tree/master/docs/figs/query_tool.png)
+Open the Query Tool in PgAdmin:<br>
+<br>
+
+![](https://github.com/NREL/dgen/blob/master/docs/figs/query_tool.png)
+
+Then run the following command to rename the table:
+
+```
+ALTER TABLE diffusion_shared.nem_scenario_bau_by_utility_2019 RENAME TO nem_scenario_bau_by_utility_2019_og; 
+```
+
+
+![](https://github.com/khusakuofm/dgen/blob/master/docs/figs/alter_table_2.png)
+
+### **Step 6**: Create a new empty table titled "nem_scenario_bau_by_utility_2019" and add field definitions"
+
+```
+CREATE TABLE diffusion_shared.nem_scenario_bau_by_utility_2019
+(
+    utility_name text COLLATE pg_catalog."default",
+    eia_id text COLLATE pg_catalog."default",
+    state_abbr character varying(2) COLLATE pg_catalog."default",
+    sector_abbr character varying(3) COLLATE pg_catalog."default",
+    min_pv_kw_limit double precision,
+    max_pv_kw_limit double precision,
+    pv_pctload_limit double precision,
+    rec_ownership character varying(25) COLLATE pg_catalog."default",
+    compensation_style character varying(50) COLLATE pg_catalog."default",
+    sell_dollar_p_kwh double precision,
+    first_year integer,
+    sunset_year integer
+)
+WITH (
+    OIDS = FALSE
+)
+TABLESPACE pg_default;
+
+ALTER TABLE diffusion_shared.nem_scenario_bau_by_utility_2019
+    OWNER to postgres;
+
+```
+
+![](https://github.com/khusakuofm/dgen/blob/master/docs/figs/alter_table_3.png)
+
+
 
 
 
