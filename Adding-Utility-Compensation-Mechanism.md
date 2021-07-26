@@ -33,7 +33,6 @@ Once it’s finished installed, restart your kernel. <br>
 
 ### **Step 3**: Launch PgAdmin and connect to your restored DB<br>
 <br>
-
 ### **Step 4**: In your Jupyter NB connect to the docker OS DB by running the following: <br>
 <br>
 
@@ -50,7 +49,8 @@ con2 = engine2.connect()
 
 ### **Step 5**: In PgAdmin, rename the original "nem_scenario_bau_by_utility_2019" table to "nem_scenario_bau_by_utility_2019_og":<br>
 <br>
-Open the Query Tool in PgAdmin
+Open the Query Tool in PgAdmin:
+![](https://github.com/NREL/dgen/blob/master/docs/figs/query_tool.png)
 
 
 
