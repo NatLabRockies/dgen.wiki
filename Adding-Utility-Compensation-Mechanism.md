@@ -16,11 +16,16 @@ from sqlalchemy import create_engine
 
 ### **Step 2**: Check pandas’ version to ensure it is 1.1.5:
 <br>
-<code>print(pd.__version__)</code><br>
+
+```
+print(pd.__version__)
+```
 <br>
 If you have a later version of pandas, downgrade your version by running the following command: <br>
 <br>
-<code>pip install pandas==1.1.5'</code> <br>
+```
+pip install pandas==1.1.5
+```
 <br>
 Once it’s finished installed, restart your kernel. <br>
 <br>
