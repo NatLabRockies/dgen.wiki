@@ -1,5 +1,7 @@
 Although dGen is overall accurate with mapping counties to appropriate utilities, sometimes it is necessary to readjust the mapping. For instance, there are cases where counties are mapped to only one utility in dGen, even though in reality the area is split between two different utilities. Depending on the scenario the user is interested in, this might require manual adjustment of utility mappings within the model. It is also common for utility territories to change, adding or losing counties. Since the dGen model does not get updated with the latest utility territory maps on a regular basis, the user might need to adjust the underlying utility mapping to account for such changes. This section describes the process for making these updates. You will need to use Jupyter Notebook. For the purpose of illustration, we will update county mappings for a Wisconsin Utility.  
 
+A pre-populated jupyter notebook detailing these steps can be found [here](https://github.com/NREL/dgen/blob/master/dgen_os/python/Notebooks/URDB_%26_Agent_File_Changes.ipynb).
+
 ### Step 1: Obtain the most recent list of county names within a given utility territory. This information can usually be found on utility websites.  
 
 ### Step 2: Open a new Jupyter Notebook and Import the necessary modules/packages
