@@ -103,6 +103,8 @@ nem_df = pd.read_sql(sql, con2)
 
 ### Step 8: Create a list of all variables reflecting the NEM option for each respective sector and append it to the copied dataframe. The list should consist of ordered values that will populate the following table:
 
+![](https://github.com/khusakuofm/dgen/blob/master/docs/figs/table.png)
+
 For example, to add a ‘net billing’ option for Wisconsin Power & Light Co, you would do:  
 
 ```
