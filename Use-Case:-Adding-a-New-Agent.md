@@ -1,5 +1,7 @@
 Although all DBs in dGen come with pre-generated agents with respective weights and buildings, users can add new agents. This section outlines the process for revising the agent files. You will need to launch Jupyter as well as PgAdmin.  
 
+A pre-populated jupyter notebook detailing these steps can be found [here](https://github.com/NREL/dgen/blob/master/dgen_os/python/Notebooks/URDB_%26_Agent_File_Changes.ipynb).
+
 ### Step 1: Open a new Jupyter Notebook and Import the necessary modules/packages:
 
 ```
