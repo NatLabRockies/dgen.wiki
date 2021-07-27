@@ -2,6 +2,8 @@
 
 Currently all dGen restored databases reflect existing utility compensation mechanisms for excess generation. It can be useful, however, to model a scenario with a different compensation mechanism to evaluate utility policy effects. Users can do so by modifying the appropriate restored agent SQL table. This section outlines the process for such modification. We will use Wisconsin Light & Power utility to add a "net billing" compensation option. You will need to utilize PgAdmin as well as Jupyter Notebook. 
 
+A pre-populated jupyter notebook detailing these steps can be found [here](https://github.com/NREL/dgen/blob/master/dgen_os/python/Notebooks/URDB_%26_Agent_File_Changes.ipynb).
+
 ### **Step 1**: Open a new Jupyter Notebook and Import the necessary modules/packages:
 <br>
 
