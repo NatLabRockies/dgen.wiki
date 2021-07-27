@@ -45,9 +45,9 @@ cfm_wi_df = cfm_wi_df.loc[cfm_wi_df['county'].isin(cnty_lst)]
 ids = cfm_wi_df['county_id'].tolist() 
 ```
 
-### Step 7: Look up the EIA id for your utility
+### Step 7: Look up the EIA id for a given utility in the Utility Rate Database (URDB)
 
-You can find the EIA id by going to the following link (look for “Entity ID”): https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_06  
+You can find the EIA id for a given utility by looking for look for “Entity ID” [here](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_06). 
 
 ### Step 8: Look up tariff information for your utility by eia_id (in this example, we are using ‘20856’) and save tariff name, tariff id, and tariff dictionary to respective variables
 ```
