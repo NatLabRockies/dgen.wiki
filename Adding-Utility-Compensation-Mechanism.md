@@ -94,7 +94,40 @@ ALTER TABLE diffusion_shared.nem_scenario_bau_by_utility_2019
 
 ![](https://github.com/khusakuofm/dgen/blob/master/docs/figs/alter_table_3.png)
 
+### Step7: Grab all the data from "nem_scenario_bau_by_utility_2019_og" (the original table) as a dataframe: 
 
+```
+sql = '''SELECT * FROM diffusion_shared.nem_scenario_bau_by_utility_2019_og''' 
+nem_df = pd.read_sql(sql, con2) 
+```
+
+### Step 8: Create a list of all variables reflecting the NEM option for each respective sector and append it to the copied dataframe. The list should consist of ordered values that will populate the following table:
+
+For example, to add a ‘net billing’ option for Wisconsin Power & Light Co, you would do:  
+
+```
+res = ['Wisconsin Power & Light Co','20856','WI','res', 0, 20, None, None, 'net billing', 0.04293, 0, 3000] 
+com = ['Wisconsin Power & Light Co','20856','WI','com',0, 20, None, None,'net billing', 0.04293, 0, 3000] 
+ ``` 
+
+**Note:** You will need to calculate the wholesale price based on the BAs assigned to the utility. 
+
+Append both lists to the new dataframe:  
+
+```
+new_df.loc[new_df.index.max()+1] = res 
+new_df.loc[new_df.index.max()+1] = com 
+```
+
+### Step 9: Write the amended dataframe to the empty “nem_scenario_bau_by_utility_2019” table created in Step 6. 
+
+```
+tbl_name = 'nem_scenario_bau_by_utility_2019' 
+new_df.to_sql(tbl_name, engine2, schema='diffusion_shared', if_exists='append', index=False) 
+```
+Once you’re finished, you can run the model to reflect the update.   
+
+ 
 
 
 
