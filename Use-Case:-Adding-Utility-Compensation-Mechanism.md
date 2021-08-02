@@ -114,7 +114,10 @@ res = ['Wisconsin Power & Light Co','20856','WI','res', 0, 20, None, None, 'net 
 com = ['Wisconsin Power & Light Co','20856','WI','com',0, 20, None, None,'net billing', 0.04293, 0, 3000] 
  ``` 
 
-**Note:** You will need to calculate the wholesale price based on the BAs assigned to the utility. 
+**Note:** You will need to calculate the wholesale price based on the BAs assigned to the utility. To calculate this value:
+
+1. Lookup up the ReEDS BA values for your utility. 
+2. Calculate the average of wholesale prices across BA territories in the utility service area. 
 
 Append both lists to the new dataframe:  
 
