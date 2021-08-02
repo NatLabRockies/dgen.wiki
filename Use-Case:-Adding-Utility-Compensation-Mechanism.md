@@ -117,7 +117,8 @@ com = ['Wisconsin Power & Light Co','20856','WI','com',0, 20, None, None,'net bi
 **Note:** You will need to calculate the wholesale price based on the BAs assigned to the utility. To calculate this value:
 
 1. Lookup up the ReEDS BA values for your utility. 
-2. Calculate the average of wholesale prices across BA territories in the utility service area. 
+2. Find wholesale prices for these BAs in the appropriate wholesale electricity prices data file. This will depend on which prices scenario you are running for your model. In our example we are using the following file: https://github.com/NREL/dgen/blob/master/dgen_os/input_data/wholesale_electricity_prices/ATB19_Mid_Case_wholesale.csv
+3. Calculate the average of wholesale prices across BA territories in the utility service area for 2019. This is the number you will use for both res and com rows. 
 
 Append both lists to the new dataframe:  
 
