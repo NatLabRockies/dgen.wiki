@@ -118,7 +118,7 @@ com = ['Wisconsin Power & Light Co','20856','WI','com',0, 20, None, None,'net bi
 
 To calculate wholesale price value:
 
-1. Lookup up the ReEDS BA values for your utility. You can do so by filtering respective agent filed by utility eia_id. In this example we will use '20856'.
+1. Lookup up the ReEDS BA values for your utility. You can do so by filtering respective agent file by utility eia_id. In this example we will use '20856'.
 ```
 res_agents[(res_agents.county_id.isin(ids)) & (res_agents.eia_id=='20856')]['ba'].unique()
 
