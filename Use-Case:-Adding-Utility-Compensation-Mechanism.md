@@ -123,12 +123,13 @@ To calculate wholesale price value:
 res_agents[(res_agents.county_id.isin(ids)) & (res_agents.eia_id=='20856')]['ba'].unique()
 
 array(['p79', 'p78', 'p76', 'p75', 'p77'], dtype=object)
-```
-
-In this case, we have are going to use 4 of the 5 BAs - p76 through p79. 
+``` 
 
 2. Find wholesale prices for these BAs in the appropriate wholesale electricity prices data file for the year 2019. This will depend on which prices scenario you are running for your model. In our example we are using the following file: https://github.com/NREL/dgen/blob/master/dgen_os/input_data/wholesale_electricity_prices/ATB19_Mid_Case_wholesale.csv
-3. Calculate the average of wholesale prices across BA territories in the utility service area for 2019. This is the number you will use for both res and com rows. 
+
+Since the price difference between p75 and p76 is negligible, we will use 4 of the 5 BAs - p76 through p79.
+
+3. Calculate the average of wholesale prices across BAs for 2019. This is the number you will use for both res and com rows. 
 
 Append both lists to the new dataframe:  
 
