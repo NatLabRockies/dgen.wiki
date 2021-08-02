@@ -43,7 +43,7 @@ res_agents2.to_pickle(new_agents)
 
 ### Step 6: Amend the Agent(s) Load Profile
 
-If you are adding a residential agent row with a new building id, you will need to amend the “restock_load_profiles” table that maps the new building id to a load profile. For commercial agents, you will need to amend the “comstock_load_profiles” table respectively. In this example we are adding only one new agent row, so we only need to amend one load profile.  
+If you are adding a residential agent row with a new building id, you will need to amend the “restock_load_profiles” table that maps the new building id to a load profile. For commercial agents, you will need to amend the “comstock_load_profiles” table respectively. In this example we are adding only one new agent row, so we only need to amend one load profile. 2367600 refers to the new agent id and was created by taking the id of the last agent + 00. As long as you use a unique id, however, it could be any number. 
 
 ```
 res_sql = '''SELECT * FROM diffusion_load_profiles.resstock_load_profiles''' 
