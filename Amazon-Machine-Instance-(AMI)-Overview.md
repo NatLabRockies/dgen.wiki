@@ -147,7 +147,7 @@ In PgAdmin create a new server by right clicking on Servers > Create > Server...
 
 
 
-![](https://github.com/NREL/dgen/blob/documentation/docs/figs/pg_admin_ami.png)
+![](https://github.com/NREL/dgen/blob/master/docs/figs/pg_admin_ami.png)
 
 ### Running the Model in the AMI:
 
